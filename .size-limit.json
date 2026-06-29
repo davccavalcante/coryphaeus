@@ -1,0 +1,39 @@
+[
+  {
+    "name": "core facade (root, brotli)",
+    "path": "dist/index.js",
+    "limit": "12 kB",
+    "brotli": true
+  },
+  {
+    "name": "orchestrator",
+    "path": "dist/orchestrator/index.js",
+    "limit": "10 kB",
+    "brotli": true
+  },
+  {
+    "name": "regent",
+    "path": "dist/regent/index.js",
+    "limit": "6 kB",
+    "brotli": true
+  },
+  {
+    "name": "graph",
+    "path": "dist/graph/index.js",
+    "limit": "5 kB",
+    "brotli": true
+  },
+  {
+    "name": "edge barrel",
+    "path": "dist/edge/index.js",
+    "limit": "12 kB",
+    "brotli": true
+  },
+  {
+    "name": "node entry",
+    "path": "dist/node/index.js",
+    "limit": "13 kB",
+    "brotli": true,
+    "ignore": ["node:fs", "node:path", "fs", "path"]
+  }
+]

@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="How Coryphaeus works. A task enters a pluggable Regent that decides the arrangement: which agents to activate, the Thinker, Worker, and Verifier roles, the coordination topology, and the budget. The chosen agents are invoked through an injectable client, and each call becomes a priced node in an auditable agent graph, here a Thinker (o-planner), a Worker (claude-builder), and a Verifier (gemini-checker) running as a pipeline. A synthesizer emits the final answer with provenance and a total cost, and the whole run is sealed into a tamper-evident hash chain. A three-audience band reads the value for developers, enthusiasts, and investors.">
+  <title>How Coryphaeus works</title>
+  <desc>A task flows into a pluggable Regent that decides the arrangement (agents, Thinker/Worker/Verifier roles, topology, budget); the agents run through an injectable client and each priced call becomes a node in an auditable agent graph; a synthesizer emits the final answer with provenance; the run is sealed into a tamper-evident hash chain. Read for developers, enthusiasts, and investors.</desc>
+
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9" fill="none" stroke="#78716c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9" fill="none" stroke="#15803d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="1.5" y="1.5" width="597" height="597" rx="26" fill="#ffffff" stroke="#e7e5e4" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="40" y="50" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12.5" font-weight="500" fill="#78716c" letter-spacing="0.06em">@takk/coryphaeus</text>
+  <text x="40" y="83" font-family="Newsreader, Georgia, serif" font-size="29" font-weight="500" fill="#1c1917">How Coryphaeus works</text>
+  <line x1="40" y1="102" x2="560" y2="102" stroke="#e7e5e4" stroke-width="1"/>
+
+  <!-- TASK -->
+  <g>
+    <rect x="222" y="118" width="156" height="40" rx="20" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1"/>
+    <g transform="translate(244, 129)" fill="none" stroke="#1c1917" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="13" height="17" rx="2"/>
+      <line x1="3.5" y1="5" x2="9.5" y2="5"/>
+      <line x1="3.5" y1="9" x2="9.5" y2="9"/>
+      <line x1="3.5" y1="13" x2="7" y2="13"/>
+    </g>
+    <text x="312" y="143" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#1c1917">Task</text>
+  </g>
+  <line x1="300" y1="158" x2="300" y2="174" stroke="#78716c" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <!-- REGENT (hero) -->
+  <g>
+    <rect x="120" y="176" width="360" height="66" rx="14" fill="#1c1917"/>
+    <g transform="translate(150, 195)" fill="none" stroke="#fafaf9" stroke-width="1.6">
+      <circle cx="13" cy="14" r="3.4"/>
+      <circle cx="13" cy="3" r="2.4"/>
+      <circle cx="3" cy="24" r="2.4"/>
+      <circle cx="23" cy="24" r="2.4"/>
+      <line x1="13" y1="10.6" x2="13" y2="5.4"/>
+      <line x1="10.6" y1="16.3" x2="4.7" y2="22.2"/>
+      <line x1="15.4" y1="16.3" x2="21.3" y2="22.2"/>
+    </g>
+    <text x="190" y="205" font-family="Inter, sans-serif" font-size="15.5" font-weight="700" fill="#fafaf9">Regent</text>
+    <text x="190" y="225" font-family="Inter, sans-serif" font-size="11.5" font-weight="500" fill="#a8a29e">decides agents, roles, topology, and budget</text>
+  </g>
+
+  <!-- Regent fans into the pipeline (to the Thinker) -->
+  <path d="M300,242 C300,258 168,252 116,272" fill="none" stroke="#78716c" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <!-- Agent graph: Thinker -> Worker -> Verifier pipeline -->
+  <!-- Thinker -->
+  <g>
+    <rect x="36" y="272" width="156" height="86" rx="12" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1"/>
+    <g transform="translate(52, 289)" fill="none" stroke="#1c1917" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11,1.5 A6,6 0 0 0 5,12 V13.5 H17 V12 A6,6 0 0 0 11,1.5 Z"/>
+      <line x1="8" y1="16.5" x2="14" y2="16.5"/>
+    </g>
+    <text x="80" y="301" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#1c1917">Thinker</text>
+    <circle cx="176" cy="285" r="4" fill="#f5a98a"/>
+    <text x="52" y="328" font-family="'JetBrains Mono', monospace" font-size="11" fill="#57534e">o-planner</text>
+    <text x="52" y="347" font-family="'JetBrains Mono', monospace" font-size="10" fill="#78716c">node n0 . $0.0013</text>
+  </g>
+  <line x1="192" y1="315" x2="221" y2="315" stroke="#78716c" stroke-width="1.6" marker-end="url(#ah)"/>
+  <!-- Worker -->
+  <g>
+    <rect x="222" y="272" width="156" height="86" rx="12" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1"/>
+    <g transform="translate(238, 289)" fill="none" stroke="#1c1917" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9,1.5 L17,5.5 V13.5 L9,17.5 L1,13.5 V5.5 Z"/>
+      <line x1="1" y1="5.5" x2="9" y2="9.5"/>
+      <line x1="17" y1="5.5" x2="9" y2="9.5"/>
+      <line x1="9" y1="9.5" x2="9" y2="17.5"/>
+    </g>
+    <text x="266" y="301" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#1c1917">Worker</text>
+    <circle cx="362" cy="285" r="4" fill="#1c1917"/>
+    <text x="238" y="328" font-family="'JetBrains Mono', monospace" font-size="11" fill="#57534e">claude-builder</text>
+    <text x="238" y="347" font-family="'JetBrains Mono', monospace" font-size="10" fill="#78716c">node n1 . $0.0013</text>
+  </g>
+  <line x1="378" y1="315" x2="407" y2="315" stroke="#78716c" stroke-width="1.6" marker-end="url(#ah)"/>
+  <!-- Verifier -->
+  <g>
+    <rect x="408" y="272" width="156" height="86" rx="12" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1"/>
+    <g transform="translate(424, 289)" fill="none" stroke="#1c1917" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9,1.5 L16,4.5 V9.5 C16,14 13,16.5 9,18 C5,16.5 2,14 2,9.5 V4.5 Z"/>
+      <path d="M5.5,9.5 L8,12 L12.5,6.5" stroke="#15803d"/>
+    </g>
+    <text x="452" y="301" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#1c1917">Verifier</text>
+    <circle cx="548" cy="285" r="4" fill="#15803d"/>
+    <text x="424" y="328" font-family="'JetBrains Mono', monospace" font-size="11" fill="#57534e">gemini-checker</text>
+    <text x="424" y="347" font-family="'JetBrains Mono', monospace" font-size="10" fill="#78716c">node n2 . $0.0005</text>
+  </g>
+
+  <!-- developer architecture, one honest line -->
+  <text x="300" y="380" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#78716c">your injectable client, priced into an auditable graph</text>
+
+  <!-- Verifier -> Synthesis -->
+  <path d="M486,358 C486,376 452,386 446,394" fill="none" stroke="#78716c" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <!-- SYNTHESIS -->
+  <g>
+    <rect x="150" y="394" width="300" height="50" rx="12" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
+    <g transform="translate(168, 408)" fill="none" stroke="#1c1917" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1,1 C7,1 7,9 13,9"/>
+      <path d="M1,17 C7,17 7,9 13,9"/>
+      <line x1="13" y1="9" x2="19" y2="9"/>
+    </g>
+    <text x="198" y="415" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#1c1917">Synthesis, final answer</text>
+    <text x="198" y="432" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#78716c">provenance n0, n1, n2 . total $0.0031</text>
+  </g>
+
+  <!-- Synthesis -> Audit -->
+  <line x1="300" y1="444" x2="300" y2="460" stroke="#15803d" stroke-width="1.6" marker-end="url(#ahg)"/>
+
+  <!-- AUDIT chain -->
+  <g>
+    <rect x="210" y="462" width="44" height="22" rx="5" fill="#f0fdf4" stroke="#15803d" stroke-width="1.2"/>
+    <rect x="278" y="462" width="44" height="22" rx="5" fill="#f0fdf4" stroke="#15803d" stroke-width="1.2"/>
+    <rect x="346" y="462" width="44" height="22" rx="5" fill="#f0fdf4" stroke="#15803d" stroke-width="1.2"/>
+    <line x1="254" y1="473" x2="278" y2="473" stroke="#15803d" stroke-width="1.4"/>
+    <line x1="322" y1="473" x2="346" y2="473" stroke="#15803d" stroke-width="1.4"/>
+    <path d="M226,473 l4,4 l8,-8" fill="none" stroke="#15803d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M294,473 l4,4 l8,-8" fill="none" stroke="#15803d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M362,473 l4,4 l8,-8" fill="none" stroke="#15803d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="300" y="502" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#15803d">tamper-evident hash chain, verified</text>
+
+  <!-- Divider before the audience band -->
+  <line x1="40" y1="518" x2="560" y2="518" stroke="#e7e5e4" stroke-width="1"/>
+
+  <!-- Three-audience value band -->
+  <!-- FOR DEVELOPERS -->
+  <g transform="translate(40, 532)">
+    <g fill="none" stroke="#1c1917" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7,3 L2,9 L7,15"/>
+      <path d="M16,3 L21,9 L16,15"/>
+    </g>
+    <text x="30" y="13" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1c1917" letter-spacing="0.03em">FOR DEVELOPERS</text>
+    <text x="0" y="33" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#57534e">Inject a client, register</text>
+    <text x="0" y="47" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#57534e">agents, read the graph.</text>
+  </g>
+  <!-- THE IDEA -->
+  <g transform="translate(224, 532)">
+    <g fill="none" stroke="#1c1917" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="9" r="9"/>
+      <path d="M11,4 L13.2,9 L11,14 L8.8,9 Z"/>
+    </g>
+    <text x="30" y="13" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1c1917" letter-spacing="0.03em">THE IDEA</text>
+    <text x="0" y="33" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#57534e">Many models as one</text>
+    <text x="0" y="47" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#57534e">team, you see the recipe.</text>
+  </g>
+  <!-- FOR INVESTORS -->
+  <g transform="translate(408, 532)">
+    <g fill="none" stroke="#1c1917" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2,15 L8,8 L12,12 L20,3"/>
+      <path d="M15,3 L20,3 L20,8"/>
+    </g>
+    <text x="30" y="13" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1c1917" letter-spacing="0.03em">FOR INVESTORS</text>
+    <text x="0" y="33" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#57534e">The open, auditable</text>
+    <text x="0" y="47" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#57534e">control plane for agents.</text>
+  </g>
+</svg>

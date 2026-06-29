@@ -1,0 +1,226 @@
+{
+  "name": "@takk/coryphaeus",
+  "version": "1.0.0",
+  "description": "Open, local-first, provider-agnostic multi-agent orchestrator: compose frontier models as a coordinated team with Thinker/Worker/Verifier roles, cost budgets, and an auditable agent graph. Zero dependencies, node-free core, TypeScript-first.",
+  "keywords": [
+    "multi-agent",
+    "orchestration",
+    "orchestrator",
+    "agent-graph",
+    "llm-orchestration",
+    "provider-agnostic",
+    "model-routing",
+    "ai-agents",
+    "mcp",
+    "openai-compatible",
+    "vercel-ai-sdk",
+    "local-first",
+    "observability",
+    "budget",
+    "edge",
+    "nodejs",
+    "zero-dependency",
+    "typescript"
+  ],
+  "license": "Apache-2.0",
+  "author": "David C Cavalcante <davcavalcante@proton.me> (https://takk.ag)",
+  "homepage": "https://davccavalcante.github.io/coryphaeus/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davccavalcante/coryphaeus.git"
+  },
+  "bugs": {
+    "url": "https://github.com/davccavalcante/coryphaeus/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "packageManager": "pnpm@10.34.1",
+  "bin": {
+    "coryphaeus": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+    "SPEC.md",
+    "SECURITY.md"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./orchestrator": {
+      "import": {
+        "types": "./dist/orchestrator/index.d.ts",
+        "default": "./dist/orchestrator/index.js"
+      },
+      "require": {
+        "types": "./dist/orchestrator/index.d.cts",
+        "default": "./dist/orchestrator/index.cjs"
+      }
+    },
+    "./regent": {
+      "import": {
+        "types": "./dist/regent/index.d.ts",
+        "default": "./dist/regent/index.js"
+      },
+      "require": {
+        "types": "./dist/regent/index.d.cts",
+        "default": "./dist/regent/index.cjs"
+      }
+    },
+    "./roles": {
+      "import": {
+        "types": "./dist/roles/index.d.ts",
+        "default": "./dist/roles/index.js"
+      },
+      "require": {
+        "types": "./dist/roles/index.d.cts",
+        "default": "./dist/roles/index.cjs"
+      }
+    },
+    "./topology": {
+      "import": {
+        "types": "./dist/topology/index.d.ts",
+        "default": "./dist/topology/index.js"
+      },
+      "require": {
+        "types": "./dist/topology/index.d.cts",
+        "default": "./dist/topology/index.cjs"
+      }
+    },
+    "./agent": {
+      "import": {
+        "types": "./dist/agent/index.d.ts",
+        "default": "./dist/agent/index.js"
+      },
+      "require": {
+        "types": "./dist/agent/index.d.cts",
+        "default": "./dist/agent/index.cjs"
+      }
+    },
+    "./graph": {
+      "import": {
+        "types": "./dist/graph/index.d.ts",
+        "default": "./dist/graph/index.js"
+      },
+      "require": {
+        "types": "./dist/graph/index.d.cts",
+        "default": "./dist/graph/index.cjs"
+      }
+    },
+    "./budget": {
+      "import": {
+        "types": "./dist/budget/index.d.ts",
+        "default": "./dist/budget/index.js"
+      },
+      "require": {
+        "types": "./dist/budget/index.d.cts",
+        "default": "./dist/budget/index.cjs"
+      }
+    },
+    "./synthesis": {
+      "import": {
+        "types": "./dist/synthesis/index.d.ts",
+        "default": "./dist/synthesis/index.js"
+      },
+      "require": {
+        "types": "./dist/synthesis/index.d.cts",
+        "default": "./dist/synthesis/index.cjs"
+      }
+    },
+    "./audit": {
+      "import": {
+        "types": "./dist/audit/index.d.ts",
+        "default": "./dist/audit/index.js"
+      },
+      "require": {
+        "types": "./dist/audit/index.d.cts",
+        "default": "./dist/audit/index.cjs"
+      }
+    },
+    "./adapter": {
+      "import": {
+        "types": "./dist/adapter/index.d.ts",
+        "default": "./dist/adapter/index.js"
+      },
+      "require": {
+        "types": "./dist/adapter/index.d.cts",
+        "default": "./dist/adapter/index.cjs"
+      }
+    },
+    "./node": {
+      "import": {
+        "types": "./dist/node/index.d.ts",
+        "default": "./dist/node/index.js"
+      },
+      "require": {
+        "types": "./dist/node/index.d.cts",
+        "default": "./dist/node/index.cjs"
+      }
+    },
+    "./edge": {
+      "import": {
+        "types": "./dist/edge/index.d.ts",
+        "default": "./dist/edge/index.js"
+      },
+      "require": {
+        "types": "./dist/edge/index.d.cts",
+        "default": "./dist/edge/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "smoke:dist": "node scripts/smoke-dist.mjs",
+    "publint": "publint",
+    "attw": "attw --pack . --profile node16",
+    "size": "size-limit",
+    "verify": "pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run smoke:dist && pnpm run publint",
+    "prepublishOnly": "pnpm run build"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.4",
+    "@biomejs/biome": "^2.5.1",
+    "@size-limit/preset-small-lib": "^12.1.0",
+    "@types/node": "^25.0.0",
+    "publint": "^0.3.21",
+    "size-limit": "^12.1.0",
+    "tsup": "^8.5.1",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.9",
+    "@vitest/coverage-v8": "^4.1.9"
+  },
+  "peerDependencies": {
+    "@takk/keymesh": "^1.0.0",
+    "@takk/modelchain": "^1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@takk/keymesh": {
+      "optional": true
+    },
+    "@takk/modelchain": {
+      "optional": true
+    }
+  }
+}

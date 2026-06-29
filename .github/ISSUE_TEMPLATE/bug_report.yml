@@ -1,0 +1,151 @@
+name: "Bug report"
+description: "Report a defect in @takk/coryphaeus."
+title: "[bug] <one-line summary>"
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing a bug. Please fill every section honestly, the maintainer reads every issue personally and complete context speeds up triage.
+
+        **Security vulnerabilities are NOT bugs filed here.** Email <davcavalcante@proton.me> with prefix `[SECURITY]`.
+
+  - type: dropdown
+    id: surface
+    attributes:
+      label: "Affected surface"
+      description: "Which part of Coryphaeus does the bug occur in?"
+      options:
+        - "orchestrator (Coryphaeus facade: run / plan / forecast / snapshot)"
+        - "regent (arrangement decision, complexity, topology selection)"
+        - "topology executor (single / pipeline / parallel / cascade)"
+        - "budget (forecast, cost pricing, ceiling enforcement)"
+        - "roles (Thinker / Worker / Verifier scaffolds)"
+        - "synthesis (governed merge, synthesizer scaffold)"
+        - "agent (descriptors, registry, echo client)"
+        - "graph (build, DOT / Mermaid render, provenance)"
+        - "adapter (chat / Vercel client, orchestrate tool, input parsing)"
+        - "audit / chain / verify"
+        - "node loaders (agents / task / run JSON)"
+        - "CLI (plan / run / graph / audit-verify)"
+        - "types / .d.ts"
+        - "docs / README / SPEC"
+        - "CI / workflows"
+        - "not sure"
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: "Package version"
+      description: "Output of `npm view @takk/coryphaeus version`, or the git SHA if testing local source."
+      placeholder: "1.0.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: "Reproduction steps"
+      description: "Minimal, deterministic steps. Include shell commands, code snippets, env variables. Recreate the bug from a clean clone."
+      placeholder: |
+        1. `pnpm add @takk/coryphaeus`
+        2. Code snippet:
+           ```ts
+           import { Coryphaeus, createEchoClient, defineAgent } from '@takk/coryphaeus';
+           // ...
+           ```
+        3. Observe...
+      render: bash
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected behavior"
+      description: "What did you expect to happen? Cite SPEC.md or README if relevant."
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: "Actual behavior"
+      description: "What happened instead? Paste full stack traces, error messages, the run result or graph if relevant."
+    validations:
+      required: true
+
+  - type: textarea
+    id: console
+    attributes:
+      label: "Terminal output"
+      description: "Paste relevant stderr/stdout here (it will be rendered as a code block)."
+      render: console
+    validations:
+      required: false
+
+  - type: dropdown
+    id: topology
+    attributes:
+      label: "Topology in use"
+      description: "Which coordination topology was running when the bug occurred?"
+      options:
+        - "single"
+        - "pipeline"
+        - "parallel"
+        - "cascade"
+        - "not applicable"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: client
+    attributes:
+      label: "Client type"
+      description: "Which AgentClient was injected when the bug occurred?"
+      options:
+        - "a provider-backed client (OpenAI-style, Vercel AI SDK, custom)"
+        - "the deterministic echo client (createEchoClient / --mock)"
+        - "not applicable"
+    validations:
+      required: true
+
+  - type: input
+    id: node
+    attributes:
+      label: "Node version"
+      description: "Output of `node -v`. Coryphaeus requires Node >= 20.0.0; CI runs 20, 22, and 24."
+      placeholder: "v22.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: "Operating system"
+      description: "e.g. macOS 26 (Apple Silicon), Ubuntu 24.04, Debian 12, Windows 11. Some bugs are platform-specific."
+      placeholder: "macOS 26 (Apple Silicon)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: "Additional context"
+      description: "Anything else the maintainer should know, related issues, conjectured root cause, links to upstream issues, etc."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: "Pre-submission checklist"
+      options:
+        - label: "I read [SPEC.md](https://github.com/davccavalcante/coryphaeus/blob/main/SPEC.md) and confirmed this is not documented behavior."
+          required: true
+        - label: "I searched existing issues and PRs for duplicates."
+          required: true
+        - label: "This is NOT a security vulnerability (those go to email per CONTRIBUTING §7)."
+          required: true
